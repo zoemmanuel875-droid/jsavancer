@@ -1,0 +1,61 @@
+<div class="login-container">
+  <div class="login-form-container">
+
+    <!-- Logo CFT -->
+    <div class="form-logo">
+      <span>CFT</span>
+    </div>
+
+    <div class="form-header">
+      <h2>Connexion</h2>
+      <p>Connectez-vous à votre espace</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="login-form" *ngIf="!loading">
+      <div class="alert alert-danger" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          [(ngModel)]="credentials.email"
+          name="email"
+          placeholder="votre@email.com"
+          required
+          [class.error]="submitted && !credentials.email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mot de passe</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="credentials.password"
+          name="password"
+          placeholder="Votre mot de passe"
+          required
+          [class.error]="submitted && !credentials.password"
+        />
+      </div>
+
+      <button type="submit" class="btn-login" [disabled]="loading">
+        <span class="spinner-sm" *ngIf="loading"></span>
+        Se connecter
+      </button>
+
+      <div class="register-link" style="visibility:hidden;">
+        .
+      </div>
+    </form>
+
+    <div class="loading-spinner" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Connexion en cours...</p>
+    </div>
+
+  </div>
+</div>
